@@ -1,0 +1,63 @@
+# Activer le moteur de réécriture d'URL
+RewriteEngine On
+
+# Rediriger HTTP vers HTTPS (si votre site est en HTTPS)
+# Remplacez "votresite.com" par votre nom de domaine
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- Configuration pour des URLs propres ---
+# Par exemple: "monsite.com/objectifs" au lieu de "monsite.com/objectifs.php"
+
+# Règle pour supprimer l'extension .php des fichiers existants
+# Si l'URL demandée ne correspond pas à un répertoire existant
+# Et si l'URL demandée avec un .php à la fin correspond à un fichier existant
+# Alors réécrire l'URL pour pointer vers ce fichier .php
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)/?$ $1.php [L]
+
+# Gérer les répertoires sans slash final pour éviter les erreurs de chemin relatif
+# Si l'URL demandée correspond à un répertoire existant
+# Et qu'il n'y a pas de slash final
+# Alors rediriger en ajoutant un slash final
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^(.+[^/])$ $1/ [R=301,L]
+
+# Gérer les cas où un fichier sans extension est demandé et n'existe pas
+# et qu'il n'existe pas non plus en tant que répertoire
+# (Utile si vous avez d'autres types de fichiers sans extension que vous voulez router via PHP)
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ index.php [L,QSA]
+# La règle ci-dessus redirige tout ce qui ne correspond pas à un fichier/dossier vers index.php.
+# Utile pour un "Front Controller" dans un framework MVC. À utiliser avec prudence.
+
+
+# --- Mesures de sécurité de base ---
+
+# Empêcher l'affichage du contenu des répertoires (Directory Listing)
+Options -Indexes
+
+# Empêcher l'accès aux fichiers sensibles (comme .htaccess lui-même ou les fichiers de configuration)
+<FilesMatch "^\.(htaccess|htpasswd|ini|log|bak|config|sql)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Empêcher l'injection de code via certaines variables globales
+# (Peut nécessiter des ajustements selon votre serveur et votre code PHP)
+<IfModule mod_php5.c>
+    php_flag register_globals Off
+    php_flag allow_url_fopen Off
+    php_flag display_errors Off # Désactiver en production, activer en développement
+    php_value error_reporting 3 # E_ALL & ~E_NOTICE en développement, peu en production
+</IfModule>
+
+# Bloquer certaines requêtes potentiellement malveillantes
+# (Peut générer des faux positifs, à tester)
+# RewriteCond %{QUERY_STRING} base64_encode [OR]
+# RewriteCond %{QUERY_STRING} (<|%3C).*script.*(>|%3E) [NC,OR]
+# RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+# RewriteCond %{QUERY_STRING} _REQUEST(=|\[|\%[0-9A-Z]{0,2})
+# RewriteRule ^(.*)$ index.php [F,L]

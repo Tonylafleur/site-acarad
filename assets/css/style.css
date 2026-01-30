@@ -1,0 +1,824 @@
+/* ========================================= */
+/* 0. Variables & Polices                   */
+/* ========================================= */
+:root {
+    --color-primary: #000000;      /* Noir principal pour le texte */
+    --color-secondary: #333333;    /* Gris foncé pour le texte secondaire */
+    --color-background-light: #ffffff; /* Blanc pour les fonds clairs */
+    --color-background-dark: #f8f9fa; /* Gris très clair pour les fonds de section */
+    --color-accent: #e74c3c;       /* Rouge/orange pour les actions CTA */
+    --color-accent-hover: #c0392b; /* Rouge/orange plus foncé au survol */
+    --color-border: #e0e0e0;       /* Couleur de bordure subtile */
+    --font-heading: 'Georgia', serif; /* Police serif pour les titres */
+    --font-body: 'Arial', sans-serif; /* Police sans-serif pour le corps de texte */
+    --acarad-primary-color: #007bff; /* Un bleu vif, à remplacer par votre couleur primaire */
+    --acarad-secondary-text: #adb5bd; /* Couleur de texte secondaire pour certains éléments */
+
+    /* Ombres (ajoutées pour une meilleure cohérence) */
+    --shadow-light: rgba(0, 0, 0, 0.05); /* Ombre très légère */
+    --shadow-medium: rgba(0, 0, 0, 0.1); /* Ombre moyenne */
+    --shadow-dark: rgba(0, 0, 0, 0.2);  /* Ombre plus prononcée */
+}
+
+/* Import de Google Fonts si 'Georgia' ou 'Arial' sont des placeholders pour des polices web spécifiques */
+/* Exemple : @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Roboto:wght@400;600&display=swap'); */
+
+/* ========================================= */
+/* 1. Styles Généraux                       */
+/* ========================================= */
+body {
+    font-family: var(--font-body);
+    color: var(--color-primary);
+    line-height: 1.6;
+    background-color: var(--color-background-light);
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    color: var(--color-primary);
+    margin-bottom: 0.8em;
+    font-weight: bold;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.5rem; }
+h3 { font-size: 2rem; }
+h4 { font-size: 1.75rem; }
+
+p {
+    margin-bottom: 1em;
+    color: var(--color-secondary);
+}
+
+a {
+    color: var(--color-primary); 
+    text-decoration: none;
+    transition: color 0.3s ease, text-decoration 0.3s ease;
+}
+
+a:hover {
+    color: var(--color-accent); 
+    text-decoration: underline;
+}
+
+section {
+    padding: 60px 0; 
+}
+
+.bg-light { 
+    background-color: var(--color-background-dark) !important;
+}
+
+/* Boutons Bootstrap personnalisés */
+.btn-primary {
+    background-color: var(--color-accent); /* Bouton principal utilise la couleur accent */
+    border-color: var(--color-accent);
+    color: var(--color-background-light); /* Texte blanc sur le bouton accent */
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--color-background-light);
+}
+
+.btn-outline-light { /* Utilisé pour les boutons sur fond sombre */
+    color: var(--color-background-light);
+    border-color: var(--color-background-light);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--color-background-light);
+    color: var(--color-primary);
+    border-color: var(--color-background-light);
+}
+
+.btn-outline-dark { /* Utilisé pour les boutons sur fond clair */
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    transition: all 0.3s ease;
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--color-primary);
+    color: var(--color-background-light);
+    border-color: var(--color-primary);
+}
+
+/* Utilitaires Bootstrap pour s'aligner avec les variables */
+.text-white { color: var(--color-background-light) !important; }
+.text-dark { color: var(--color-primary) !important; }
+/* .bg-light est déjà défini ci-dessus */
+.bg-dark { background-color: var(--color-primary) !important; } /* Utilise le noir principal */
+.text-primary { color: var(--acarad-primary-color) !important; } /* Pour les icônes des cartes et autres */
+
+
+/* ========================================= */
+/* 1.5. Styles Spécifiques à la Page Index.php */
+/* ========================================= */
+
+/* Section 1: Image en arrière-plan visible (Hero Section) */
+.hero-section {
+    /* Utilisation d'une image d'arrière-plan avec un overlay sombre pour la lisibilité */
+    /* Assurez-vous que l'image pour index.php soit dans votre dossier 'img' ou un CDN */
+    background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('../img/hero_index_bg.jpg') no-repeat center center/cover;
+    min-height: 70vh; 
+    position: relative;
+    overflow: hidden;
+    color: var(--color-background-light) !important;
+    text-shadow: 1px 1px 3px var(--color-primary); 
+}
+
+.hero-section h1.display-3 {
+font-size: 5rem;
+color: var(--color-background-light);
+font-family: var(--font-heading);
+margin-bottom: 0.5em; /* Ajuster l'espacement */
+}
+.hero-section p.lead {
+font-size: 1.8rem;
+max-width: 900px;
+margin-left: auto;
+margin-right: auto;
+color: var(--color-background-light);
+margin-bottom: 2em; /* Plus d'espace sous le texte introductif */
+}
+/* Section 2: ACARAD et sa définition */
+.definition-section {
+background-color: var(--color-background-light);
+color: var(--color-primary);
+padding: 100px 0; 
+}
+.definition-section h2.display-5 {
+color: var(--color-primary);
+margin-bottom: 40px;
+font-family: var(--font-heading);
+}
+.definition-section p.fs-5 {
+font-size: 1.2rem;
+line-height: 1.9;
+color: var(--color-secondary);
+}
+
+/* Section 3: Nos Diversités */
+.diversities-section {
+background-color: var(--color-background-dark);
+padding: 100px 0;
+}
+.diversities-section h2.display-5 {
+color: var(--color-primary);
+margin-bottom: 60px;
+font-family: var(--font-heading);
+}
+.diversities-section .custom-card {
+background-color: var(--color-background-light);
+border: 1px solid var(--color-border) !important;
+border-radius: 10px;
+transition: transform 0.3s ease, box-shadow 0.3s ease;
+box-shadow: 0 4px 10px var(--shadow-light);
+}
+.diversities-section .custom-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 15px 30px var(--shadow-medium);
+}
+.diversities-section .custom-card .card-body {
+padding: 2.5rem !important;
+}
+.diversities-section .custom-card .card-title {
+color: var(--color-primary);
+font-size: 1.5rem;
+margin-top: 15px;
+margin-bottom: 10px;
+font-family: var(--font-heading);
+}
+.diversities-section .custom-card .card-text {
+color: var(--color-secondary);
+}
+/* Icônes Bootstrap dans les cartes de diversité */
+.diversities-section .custom-card .bi {
+color: var(--acarad-primary-color) !important;
+font-size: 4rem !important; /* Agrandir les icônes */
+}
+/* Section 4: Géolocalisation */
+.geolocation-section {
+background-color: var(--color-background-light);
+padding: 100px 0;
+}
+.geolocation-section h2.display-5 {
+color: var(--color-primary);
+margin-bottom: 60px;
+font-family: var(--font-heading);
+}
+.geolocation-section .card {
+background-color: var(--color-background-dark); /* Fond de carte légèrement grisé */
+border-color: var(--color-border) !important;
+border-radius: 10px;
+box-shadow: 0 8px 20px var(--shadow-light);
+}
+.geolocation-section .card-body {
+padding: 3rem !important;
+}
+.geolocation-section p.lead,
+.geolocation-section p {
+color: var(--color-secondary);
+}
+.geolocation-section .bi-geo-alt-fill {
+color: var(--acarad-primary-color); /* Icône de localisation en bleu vif */
+}
+.geolocation-section .map-responsive {
+overflow: hidden;
+padding-bottom: 56.25%; /* Ratio 16:9 */
+position: relative;
+height: 0;
+border: 1px solid var(--color-border);
+border-radius: 8px;
+box-shadow: 0 5px 15px var(--shadow-light);
+}
+.geolocation-section .map-responsive iframe {
+left: 0;
+top: 0;
+height: 100%;
+width: 100%;
+position: absolute;
+border: 0;
+}
+/* Appel à l'action pour les dons (section spécifique à index.php, distincte de dons.php) */
+.call-to-action {
+background-color: var(--color-primary) !important;
+color: var(--color-background-light) !important;
+padding: 80px !important; 
+margin: 80px auto !important; 
+max-width: 85%;
+border-radius: 12px !important;
+box-shadow: 0 20px 40px var(--shadow-dark); /* Ombre plus forte */
+text-align: center;
+}
+.call-to-action h2.display-5 {
+color: var(--color-background-light);
+margin-bottom: 30px;
+font-family: var(--font-heading);
+}
+.call-to-action p.lead {
+font-size: 1.35rem;
+margin-bottom: 50px;
+color: var(--acarad-secondary-text);
+}
+
+/* ========================================= /
+/ 2. Navigation (Header.php) /
+/ ========================================= */
+.navbar {
+background-color: var(--color-background-light) !important;
+border-bottom: 1px solid var(--color-border);
+padding: 1rem 0;
+}
+.navbar-brand {
+font-family: var(--font-heading);
+color: var(--color-primary) !important;
+font-size: 1.8rem;
+font-weight: bold;
+}
+.navbar-nav .nav-link {
+color: var(--color-primary) !important;
+font-weight: 500;
+margin: 0 10px;
+padding: 0.5rem 1rem;
+transition: color 0.3s ease, background-color 0.3s ease;
+}
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+color: var(--color-accent) !important;
+background-color: transparent;
+}
+.navbar-toggler {
+border-color: rgba(0,0,0,.1);
+}
+.navbar-toggler-icon {
+background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3e%3cpath stroke='rgba(0, 0, 0, 0.5)' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* Sélecteur de langue (exemple) */
+.language-selector .dropdown-toggle {
+color: var(--color-secondary);
+background-color: transparent;
+border: 1px solid var(--color-border);
+padding: 0.4rem 0.8rem;
+border-radius: 5px;
+}
+.language-selector .dropdown-menu {
+border: 1px solid var(--color-border);
+box-shadow: 0 0.5rem 1rem rgba(0,0,0,0.05);
+}
+.language-selector .dropdown-item {
+color: var(--color-secondary);
+}
+.language-selector .dropdown-item:hover {
+background-color: var(--color-background-dark);
+color: var(--color-primary);
+}
+
+/* ========================================= /
+/ 3. Footer (Footer.php) /
+/ ========================================= */
+footer {
+background-color: var(--color-primary);
+color: var(--color-background-light);
+padding: 40px 0;
+font-size: 0.9rem;
+border-top: 1px solid rgba(255,255,255,0.1);
+}
+footer h5 {
+color: var(--color-background-light);
+font-size: 1.2rem;
+margin-bottom: 1rem;
+}
+footer a {
+color: rgba(255,255,255,0.7);
+}
+footer a:hover {
+color: var(--color-accent);
+text-decoration: none;
+}
+footer .social-icons a {
+color: var(--color-background-light);
+font-size: 1.5rem;
+margin-right: 15px;
+transition: color 0.3s ease;
+}
+footer .social-icons a:hover {
+color: var(--color-accent);
+}
+.copyright {
+margin-top: 20px;
+border-top: 1px solid rgba(255,255,255,0.1);
+padding-top: 20px;
+text-align: center;
+color: rgba(255,255,255,0.6);
+}
+/* Styles généraux du footer pour surcharger si besoin les classes Bootstrap */
+footer {
+background-color: var(--color-primary) !important; 
+color: var(--color-background-light) !important; 
+padding-top: 3rem !important;
+padding-bottom: 2rem !important;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Titres des colonnes */
+footer .text-primary {
+color: var(--acarad-primary-color) !important; 
+font-weight: 700;
+letter-spacing: 0.05em;
+margin-bottom: 1.5rem !important;
+}
+/* Liens du footer */
+footer a.text-white {
+color: var(--acarad-secondary-text) !important;
+transition: color 0.3s ease-in-out;
+}
+footer a.text-white:hover {
+color: var(--acarad-primary-color) !important; 
+text-decoration: none !important;
+}
+footer .bi {
+font-size: 1.25rem;
+vertical-align: middle;
+color: var(--acarad-secondary-text);
+transition: color 0.3s ease-in-out;
+}
+footer p .bi { /* Spécifique aux icônes dans les paragraphes de contact /
+color: var(--acarad-primary-color); / Met les icônes de contact en couleur primaire */
+font-size: 1.15rem;
+}
+.social-icons a {
+color: var(--acarad-secondary-text) !important; /* Couleur des icônes sociales par défaut */
+margin-right: 15px !important;
+}
+.social-icons a:hover { /* Le hover s'applique au lien parent */
+color: var(--acarad-primary-color) !important;
+}
+/* Ligne de séparation */
+footer hr.bg-secondary {
+background-color: rgba(255, 255, 255, 0.2) !important;
+height: 1px;
+border: none;
+margin-top: 2rem !important;
+margin-bottom: 2rem !important;
+}
+/* Texte de copyright et lien "Haut de page" */
+footer .container > .row:last-child p {
+margin-bottom: 0;
+color: var(--acarad-secondary-text);
+}
+/* Bouton "Haut de page" */
+.scroll-to-top {
+font-size: 0.9rem;
+padding: 0.5rem 1rem;
+border-radius: 25px;
+border-color: var(--acarad-primary-color) !important;
+color: var(--acarad-primary-color) !important;
+transition: all 0.3s ease-in-out;
+}
+.scroll-to-top:hover {
+background-color: var(--acarad-primary-color) !important;
+color: #fff !important;
+}
+.scroll-to-top .bi {
+font-size: 1rem;
+vertical-align: middle;
+}
+/* ========================================= */
+/* 4. Styles Spécifiques à la Page Dons.php /
+/* (Déplacés ici pour garder index.php et dons.php distincts) /
+/* ========================================= */
+/* Hero Section (dons.php) */
+/* Note: Ceci utilise une image 'hero_background.jpg' qui doit exister dans votre dossier 'img' */
+.hero-section.dons-page {
+position: relative;
+height: 70vh;
+background: url('../img/hero_background.jpg') no-repeat center center / cover;
+color: white;
+display: flex;
+flex-direction: column;
+justify-content: center;
+align-items: center;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+padding: 2rem 0;
+}
+*/
+
+.hero-section.dons-page .overlay {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background-color: rgba(0, 0, 0, 0.5);
+z-index: 1;
+}
+
+.hero-section.dons-page .container {
+position: relative;
+z-index: 2;
+}
+
+.custom-cta-btn {
+background-color: var(--color-accent);
+border-color: var(--color-accent);
+font-weight: bold;
+padding: 0.8rem 2rem;
+font-size: 1.25rem;
+border-radius: 50px;
+transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.custom-cta-btn:hover {
+background-color: var(--color-accent-hover);
+border-color: var(--color-accent-hover);
+transform: translateY(-2px);
+}
+
+.scroll-down-arrow {
+position: absolute;
+bottom: 20px;
+left: 50%;
+transform: translateX(-50%);
+animation: bounce 2s infinite;
+cursor: pointer;
+z-index: 2;
+}
+
+.scroll-down-arrow a {
+color: white;
+text-decoration: none;
+display: block;
+}
+
+.scroll-down-arrow p {
+margin-top: 5px;
+font-size: 0.9rem;
+opacity: 0.8;
+}
+
+@keyframes bounce {
+0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
+40% { transform: translateY(-10px) translateX(-50%); }
+60% { transform: translateY(-5px) translateX(-50%); }
+}
+
+/* Cartes (Sections Impact et Soutien) */
+.card {
+border-radius: 8px;
+transition: transform 0.2s ease, box-shadow 0.2s ease;
+border: 1px solid var(--color-border);
+background-color: var(--color-background-light);
+box-shadow: 0 0.25rem 0.75rem var(--shadow-light);
+}
+
+.card:hover {
+transform: translateY(-5px);
+box-shadow: 0 0.5rem 1.5rem var(--shadow-medium) !important;
+}
+
+.card .h-100 {
+display: flex;
+flex-direction: column;
+}
+
+.card .card-text {
+flex-grow: 1;
+font-size: 0.95rem;
+color: var(--color-secondary);
+}
+
+.card-title {
+font-weight: bold;
+margin-top: 0.5rem;
+color: var(--color-primary);
+font-family: var(--font-heading);
+}
+
+/* Icônes de cartes, utilisent la couleur d'accentuation ou des gris */
+.card i {
+color: var(--color-primary); /* Par défaut, icônes en noir pour les cartes non-diversité */
+}
+
+/* Couleurs spécifiques pour les icônes d'impact (surviennent le noir générique) /
+/ Celles-ci devraient être sur dons.php, pas index.php /
+#impact-section .fa-palette { color: var(--color-accent); }
+#impact-section .fa-school { color: #27ae60; } / Vert /
+#impact-section .fa-mask { color: #f39c12; } / Orange */
+
+/* Style pour l'option populaire */
+.donation-option.popular-option {
+border: 3px solid var(--color-accent);
+position: relative;
+box-shadow: 0 0.5rem 2rem var(--shadow-medium) !important;
+}
+
+.donation-option.popular-option:hover {
+transform: translateY(-8px);
+}
+
+.popular-badge {
+position: absolute;
+top: 15px;
+right: 15px;
+background-color: var(--color-accent);
+color: var(--color-background-light);
+padding: 5px 12px;
+border-radius: 20px;
+font-weight: bold;
+font-size: 0.85rem;
+text-transform: uppercase;
+box-shadow: 0 2px 5px var(--shadow-light);
+}
+
+/* Boutons de sélection de don */
+.select-donation-btn {
+width: 100%;
+margin-top: auto;
+border-radius: 5px;
+font-weight: bold;
+transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-primary { /* Bouton outline-primary de Bootstrap */
+color: var(--color-primary);
+border-color: var(--color-primary);
+}
+.btn-outline-primary:hover {
+background-color: var(--color-primary);
+color: var(--color-background-light);
+}
+/* Note: Le .btn-primary est déjà défini en haut du fichier pour la couleur accent */
+
+/* Section "Pourquoi votre soutien est essentiel" */
+#why-essential-section {
+background-color: var(--color-background-dark);
+padding: 80px 0;
+}
+
+#why-essential-section img {
+max-height: 450px;
+object-fit: cover;
+width: 100%;
+border-radius: 8px;
+box-shadow: 0 0.5rem 1.5rem var(--shadow-medium);
+}
+
+#why-essential-section h2 {
+color: var(--color-primary);
+font-size: 2.8rem;
+}
+
+#why-essential-section p.lead {
+color: var(--color-secondary);
+font-size: 1.15rem;
+}
+
+/* Formulaire de don personnalisé */
+#donation-form-section .card {
+background-color: var(--color-background-light);
+padding: 4rem;
+border-radius: 10px;
+box-shadow: 0 0.5rem 2rem var(--shadow-medium);
+}
+
+#custom-donation-form label {
+font-weight: bold;
+color: var(--color-primary);
+}
+
+#custom-donation-form .form-control {
+border-radius: 5px;
+border: 1px solid var(--color-border);
+padding: 0.75rem 1rem;
+font-size: 1rem;
+color: var(--color-primary);
+background-color: var(--color-background-light);
+}
+
+#custom-donation-form .form-control:focus {
+border-color: var(--color-primary);
+box-shadow: 0 0 0 0.2rem rgba(0,0,0,0.1);
+}
+
+#amount-help {
+font-size: 0.85rem;
+color: var(--color-secondary);
+}
+
+#monthly-donation {
+transform: scale(1.1);
+margin-right: 0.5rem;
+}
+#custom-donation-form .form-check-label {
+cursor: pointer;
+font-weight: normal;
+color: var(--color-secondary);
+}
+#custom-donation-form .form-check-label i {
+color: var(--color-accent);
+}
+#monthly-help {
+font-size: 0.85rem;
+color: var(--color-secondary);
+margin-left: 2rem;
+}
+
+.custom-payment-btn {
+background-color: var(--color-primary);
+border-color: var(--color-primary);
+font-weight: bold;
+padding: 0.8rem 2.5rem;
+font-size: 1.3rem;
+border-radius: 50px;
+transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.custom-payment-btn:hover {
+background-color: var(--color-secondary);
+border-color: var(--color-secondary);
+transform: translateY(-2px);
+}
+
+.payment-logos img {
+height: 35px;
+margin: 0 8px;
+opacity: 0.6;
+transition: opacity 0.3s ease;
+filter: grayscale(100%);
+}
+
+.payment-logos img:hover {
+opacity: 1;
+filter: grayscale(0%);
+}
+
+/* Section "Transparence et confiance" */
+#transparency-section {
+background-color: var(--color-background-dark);
+padding: 60px 0;
+border-top: 1px solid var(--color-border);
+}
+
+#transparency-section h3 {
+color: var(--color-primary);
+font-size: 2.2rem;
+font-family: var(--font-heading);
+}
+
+#transparency-section p.lead {
+color: var(--color-secondary);
+}
+
+#transparency-section .btn-outline-secondary {
+border-color: var(--color-primary);
+color: var(--color-primary);
+transition: all 0.3s ease;
+}
+#transparency-section .btn-outline-secondary:hover {
+background-color: var(--color-primary);
+color: var(--color-background-light);
+}
+
+/* ========================================= /
+/ 5. Responsive Design /
+/ ========================================= */
+@media (max-width: 1200px) {
+.hero-section h1.display-3 { font-size: 4rem; }
+.hero-section p.lead { font-size: 1.5rem; }
+.definition-section h2.display-5 { font-size: 2.2rem; }
+.diversities-section h2.display-5 { font-size: 2.2rem; }
+.geolocation-section h2.display-5 { font-size: 2.2rem; }
+.call-to-action h2.display-5 { font-size: 2.2rem; }
+}
+
+@media (max-width: 992px) {
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; }
+h3 { font-size: 1.75rem; }
+section { padding: 50px 0; }
+
+code
+Code
+download
+content_copy
+expand_less
+/* Index.php specific */
+.hero-section { min-height: 60vh; }
+.hero-section h1.display-3 { font-size: 3.5rem; }
+.hero-section p.lead { font-size: 1.4rem; }
+.definition-section, .diversities-section, .geolocation-section, .call-to-action {
+    padding: 70px 0 !important;
+}
+.call-to-action {
+    padding: 60px !important;
+    margin: 60px auto !important;
+}
+
+/* Dons.php specific */
+.hero-section.dons-page { height: 60vh; }
+#why-essential-section img { margin-bottom: 2rem; }
+
+}
+
+@media (max-width: 768px) {
+h1 { font-size: 2rem; }
+h2 { font-size: 1.8rem; }
+h3 { font-size: 1.5rem; }
+section { padding: 40px 0; }
+
+code
+Code
+download
+content_copy
+expand_less
+/* Index.php specific */
+.hero-section { min-height: 50vh; padding: 1rem 0; }
+.hero-section h1.display-3 { font-size: 2.8rem; }
+.hero-section p.lead { font-size: 1.1rem; }
+.btn-lg { font-size: 1rem; padding: 0.7rem 1.4rem; }
+.diversities-section .custom-card .card-body { padding: 2rem !important; }
+.diversities-section .custom-card .bi { font-size: 3.5rem !important; }
+.geolocation-section .card-body { padding: 2.5rem !important; }
+.call-to-action { padding: 40px !important; margin: 40px auto !important; }
+
+/* Dons.php specific */
+.hero-section.dons-page { height: 50vh; padding: 1rem; }
+.custom-cta-btn { padding: 0.6rem 1.2rem; font-size: 1rem; }
+.scroll-down-arrow { bottom: 10px; }
+.scroll-down-arrow i { font-size: 1.5rem !important; }
+.scroll-down-arrow p { font-size: 0.75rem; }
+#donation-form-section .card { padding: 2rem; }
+.payment-logos img { height: 28px; margin: 0 5px; }
+
+.navbar-nav .nav-link { margin: 5px 0; }
+footer { padding: 30px 0; }
+
+}
+
+@media (max-width: 576px) {
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.6rem; }
+.hero-section { min-height: 40vh; }
+.hero-section h1.display-3 { font-size: 2.2rem; }
+.hero-section p.lead { font-size: 1rem; }
+.navbar-brand { font-size: 1.5rem; }
+
+download
+content_copy
+expand_less
+/* Index.php specific */
+.btn-lg { display: block; width: 100%; margin: 10px 0 !important; }
+
+/* Dons.php specific */
+.custom-payment-btn { padding: 0.6rem 1.5rem; font-size: 1.1rem; }
+#donation-form-section .card { padding: 1.5rem; }
+
+}
