@@ -1,0 +1,22 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+logs/
+
+# Secrets
+.env
+.env.local
+
+# Cache / temp
+cache/
+tmp/
+
+# Uploads temporaires
+uploads/tmp/
